@@ -214,10 +214,11 @@ footer .unten nav a{margin-left:18px}
 @media (max-width:860px){.empf{grid-template-columns:1fr}.empf .gross{grid-template-columns:1fr}.empf .gross img{min-height:220px;max-height:280px}}
 
 
-.vera-ref{display:inline-block;max-width:100%}
+.empf .gross .txt{display:flex;flex-direction:column}
+.vera-ref{display:flex;flex-direction:column;flex:1;align-self:flex-start;max-width:100%}
 .vera-ref .link{display:block;white-space:nowrap}
-.vera-logo{display:block;margin-top:16px}
-.empf .gross .vera-logo img{display:block;width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}
+.vera-logo{flex:1;display:flex;align-items:center;padding:14px 0 0}
+.empf .gross .vera-logo img{display:block;width:0;min-width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}
 @media (max-width:560px){.vera-ref .link{white-space:normal}}
 /* Bewertungs-Banner */
 .review-band{background:linear-gradient(135deg,var(--petrol-dunkel),var(--petrol));color:#fff;padding:44px 0}
