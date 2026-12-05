@@ -594,7 +594,7 @@ footer .unten nav a{margin-left:18px}
     <h2>4. Kontaktaufnahme</h2>
     <p>Wenn Sie uns per Telefon oder E-Mail kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage und für Anschlussfragen (Art. 6 Abs. 1 lit. b DSGVO). Gesundheitsdaten verarbeiten wir nur im Rahmen der ärztlichen Behandlung (Art. 9 Abs. 2 lit. h DSGVO) und unterliegen der ärztlichen Verschwiegenheitspflicht.</p>
     <h2>5. Online-Terminbuchung</h2>
-    <p>Für die Online-Terminbuchung nutzen wir den Dienst meetergo der [meetergo GmbH, Anschrift ergänzen], Deutschland. Die Daten werden auf Servern in Deutschland verarbeitet; mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO. Der Buchungskalender wird erst geladen, wenn Sie auf „Termin buchen“ klicken. Ihre Angaben (Name, E-Mail-Adresse, Telefonnummer, gewünschter Termin) verwenden wir ausschließlich zur Terminorganisation (Art. 6 Abs. 1 lit. b DSGVO). Gebuchte Termine werden in den Ordinationskalender der Praxis (Google Kalender, Google Ireland Ltd.) übernommen [Rechtsgrundlage/AVV mit Google prüfen]. Zur Anzeige des frühesten freien Termins fragt unser Server bei meetergo lediglich freie Zeitfenster ab; dabei werden keine Daten von Websitebesuchern übermittelt.</p>
+    <p>Für die Online-Terminbuchung nutzen wir die Praxissoftware LATIDO der Latido Health Tech GmbH, Schreyvogelgasse 2, 1010 Wien. Wenn Sie auf „Termin buchen“ klicken, werden Sie auf das Buchungsprofil der Praxis bei LATIDO weitergeleitet; dort gelten ergänzend die Datenschutzbestimmungen von LATIDO. Ihre Angaben (Name, Kontaktdaten, gewünschter Termin) verwenden wir ausschließlich zur Terminorganisation (Art. 6 Abs. 1 lit. b DSGVO) bzw. im Rahmen der ärztlichen Behandlung (Art. 9 Abs. 2 lit. h DSGVO). Mit LATIDO besteht ein Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO [bitte bestätigen].</p>
     <h2>6. Externe Links und Schriftarten</h2>
     <p>Diese Website enthält Links zu externen Seiten (z. B. DocFinder). Erst beim Anklicken werden Daten an den jeweiligen Anbieter übertragen. [Schriftarten werden im Live-Betrieb lokal vom eigenen Server geladen.]</p>
     <h2>7. Ihre Rechte</h2>
@@ -633,8 +633,8 @@ footer .unten nav a{margin-left:18px}
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 14l2.2 2.2 4.8-4.7"/></svg>
           <h3 style="margin:0;font-size:1.2rem">Online-Terminbuchung</h3>
         </div>
-        <div class="frueh"><small>Frühester freier Termin:</small><strong class="js-frueh">wird geladen …</strong><span class="demo-tag js-demo" hidden>Demo</span></div>
-        <button type="button" class="btn orange js-buchen">Termin buchen</button>
+        <div class="frueh"><small>Freie Termine</small><strong style="font-size:1.02rem;font-weight:600">sehen und buchen Sie direkt im Online-Kalender</strong></div>
+        <a class="btn orange js-buchen" href="#termin" target="_blank" rel="noopener">Termin buchen</a>
       </div>
     </div>
     <div class="storno">
@@ -645,7 +645,7 @@ footer .unten nav a{margin-left:18px}
 </template>
 
 
-<!-- Buchungs-Dialog (meetergo) -->
+<!-- Buchungs-Dialog (nur Demo-Ansicht, solange kein Latido-Link eingetragen ist) -->
 <div class="modal" id="buchung" role="dialog" aria-modal="true" aria-labelledby="buchung-titel">
   <div class="dlg">
     <div class="dlg-head"><h3 id="buchung-titel">Online-Terminbuchung</h3><button class="x" type="button" aria-label="Schließen" onclick="schliesseBuchung()">×</button></div>
@@ -684,12 +684,10 @@ footer .unten nav a{margin-left:18px}
 </footer>
 
 <script>
-/* ===== KONFIGURATION – hier nach dem Einrichten von meetergo eintragen ===== */
+/* ===== KONFIGURATION – Online-Terminbuchung über LATIDO ===== */
 window.PRAXIS_CONFIG = {
-  // Buchungslink der meetergo-Buchungsart (meetergo > Buchungsarten > Teilen > Link kopieren)
-  buchungsLink: "https://cal.meetergo.com/DEIN-NAME/DEINE-BUCHUNGSART",
-  // Endpunkt des eigenen Servers (server.js), liefert den frühesten freien Termin
-  fruehesterTerminApi: "/api/fruehester-termin"
+  // Link zum LATIDO-Buchungsprofil (LATIDO > Einstellungen > Kalender > Buchungsprofil > Grundeinstellungen)
+  buchungsLink: "DEIN-LATIDO-BUCHUNGSLINK"
 };
 </script>
 <script>
@@ -704,27 +702,10 @@ window.PRAXIS_CONFIG = {
   });
   document.querySelector('.js-jahr').textContent=new Date().getFullYear();
 
-  /* ---------- Terminbuchung (meetergo, synchron mit Google Kalender) ---------- */
+  /* ---------- Terminbuchung über LATIDO ---------- */
   var CFG=window.PRAXIS_CONFIG||{};
-  var istKonfiguriert=CFG.buchungsLink && CFG.buchungsLink.indexOf('DEIN-')<0;
-  function fmt(dt){return dt.toLocaleDateString('de-AT',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}
-  function setFrueh(text,demo){
-    document.querySelectorAll('.js-frueh').forEach(function(e){e.textContent=text});
-    document.querySelectorAll('.js-demo').forEach(function(e){e.hidden=!demo});
-  }
+  var istKonfiguriert=/^https?:\/\//.test(CFG.buchungsLink||'');
   function demoDatum(){var d=new Date();d.setDate(d.getDate()+5);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);return d}
-  // Frühester Termin: eigener Server fragt meetergo ab (API-Schlüssel bleibt am Server)
-  fetch(CFG.fruehesterTerminApi||'/api/fruehester-termin',{headers:{'Accept':'application/json'}})
-    .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(j){
-      if(j && j.datum){
-        var dt=new Date(j.start||(j.datum+'T12:00:00'));
-        var t=fmt(dt); if(j.start) t+=', '+dt.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'})+' Uhr';
-        setFrueh(t,false);
-      } else setFrueh('Bitte telefonisch anfragen',false);
-    })
-    .catch(function(){ setFrueh(fmt(demoDatum()),true); });
-
   var modal=document.getElementById('buchung'), body=document.getElementById('buchung-body');
   function demoInhalt(){
     var d=demoDatum(), tage='', wt=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -733,18 +714,19 @@ window.PRAXIS_CONFIG = {
     return '<div class="demo-buchung"><span class="demo-tag" style="margin:0">Demo-Ansicht</span>'+
       '<h3 style="margin-top:12px">Wählen Sie einen Termin</h3><div class="tage">'+tage+'</div>'+
       '<div class="slots"><span class="slot">09:00</span><span class="slot">09:30</span><span class="slot">11:00</span><span class="slot">14:30</span><span class="slot">16:00</span></div>'+
-      '<p class="info">Im Live-Betrieb erscheint hier der meetergo-Buchungskalender. Er zeigt nur die Zeiten, die in Dr. Falle-Mairs Google Kalender frei sind; gebuchte Termine werden automatisch dort eingetragen.</p></div>';
+      '<p class="info">Im Live-Betrieb öffnet dieser Button das LATIDO-Buchungsprofil der Praxis. Patienten wählen dort Standort und Termintyp und sehen sofort die nächsten freien Termine. Gebuchte Termine landen direkt im LATIDO-Kalender der Ordination.</p></div>';
   }
-  window.oeffneBuchung=function(){
-    body.innerHTML = istKonfiguriert
-      ? '<iframe src="'+CFG.buchungsLink+'" title="Terminbuchung" loading="lazy"></iframe>'
-      : demoInhalt();
-    modal.classList.add('on'); document.body.style.overflow='hidden';
-  };
+  window.oeffneBuchung=function(){ body.innerHTML=demoInhalt(); modal.classList.add('on'); document.body.style.overflow='hidden'; };
   window.schliesseBuchung=function(){modal.classList.remove('on');document.body.style.overflow='';body.innerHTML='';};
   modal.addEventListener('click',function(e){if(e.target===modal)schliesseBuchung()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')schliesseBuchung()});
-  document.querySelectorAll('.js-buchen').forEach(function(b){b.addEventListener('click',oeffneBuchung)});
+  function bindeBuchung(root){
+    (root||document).querySelectorAll('.js-buchen').forEach(function(el){
+      if(istKonfiguriert){ el.setAttribute('href',CFG.buchungsLink); }
+      else { el.addEventListener('click',function(e){e.preventDefault();oeffneBuchung();}); }
+    });
+  }
+  bindeBuchung();
 
   function show(){
     var h=(location.hash||'#start').slice(1);
