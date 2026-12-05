@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.laufsportundgelenkspraxis.at/sitemap.xml
+Sitemap: https://www.laufsportundgelenkpraxis.at/sitemap.xml
