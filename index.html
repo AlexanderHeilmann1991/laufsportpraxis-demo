@@ -214,6 +214,17 @@ footer .unten nav a{margin-left:18px}
 .review-band h2{margin:0 0 .3em;font-size:clamp(1.4rem,2.6vw,1.9rem)}
 .review-band p{margin:0;color:#d4d7da;font-size:1rem}
 
+
+/* Fachgebiet & Schwerpunkte unter dem Logo */
+.fach{background:transparent;border-bottom:1px solid var(--linie);color:var(--grau)}
+.fach .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-top:12px;padding-bottom:12px;font-size:.95rem;line-height:1.4}
+.fach strong{font-family:Manrope,sans-serif;font-weight:700;color:var(--grau)}
+.fach ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.fach li{position:relative;padding-left:14px}
+.fach li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--grau);opacity:.7}
+.fach .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+@media (max-width:860px){.fach .wrap{flex-direction:column;gap:6px;font-size:.9rem}}
+
 /* Mobile */
 @media (max-width:980px){
   .kontaktleiste{grid-template-columns:1fr}
@@ -259,6 +270,17 @@ footer .unten nav a{margin-left:18px}
 
 <!-- ============ STARTSEITE ============ -->
 <div class="view" id="v-start">
+  <div class="fach" aria-label="Fachgebiet und medizinische Schwerpunkte">
+    <div class="wrap">
+      <strong>Facharzt für Unfallchirurgie und Sporttraumatologie</strong>
+      <span class="lbl">Medizinische Schwerpunkte</span>
+      <ul>
+        <li>Orthopädische Erkrankungen</li>
+        <li>Sporttraumatologie</li>
+        <li>Erkrankungen und Verletzungen des Bewegungsapparates</li>
+      </ul>
+    </div>
+  </div>
   <section class="hero" style="background-image:url('img/runner.jpg')">
     <div class="wrap">
       <span class="eyebrow">Brunn am Gebirge · Wahlarzt</span>
