@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --anthrazit:#24323a;
@@ -31,22 +31,23 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--anthrazit);background:var(--weiss);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:Manrope,system-ui,sans-serif;line-height:1.2;margin:0 0 .6em;letter-spacing:-.01em}
-h1{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:800}
-h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
-h3{font-size:1.2rem;font-weight:700}
+body{margin:0;font-family:"Fira Sans",system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--anthrazit);background:var(--weiss);-webkit-font-smoothing:antialiased}
+strong,b{font-weight:600}
+h1,h2,h3,h4{font-family:"Fira Sans",system-ui,sans-serif;line-height:1.2;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,4.2vw,3.1rem);font-weight:600}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600}
+h3{font-size:1.2rem;font-weight:600}
 p{margin:0 0 1em}
 a{color:var(--blau-dunkel)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.eyebrow{font-family:Manrope,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.8em;display:block}
+.eyebrow{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.8em;display:block}
 
 /* Header */
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
 .logo img{height:52px;width:auto;display:block}
 nav.main{display:flex;gap:4px;align-items:center}
-nav.main a{font-family:Manrope,sans-serif;font-weight:600;font-size:.95rem;color:var(--anthrazit);text-decoration:none;padding:10px 14px;border-radius:10px;transition:background .15s,color .15s}
+nav.main a{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:.95rem;color:var(--anthrazit);text-decoration:none;padding:10px 14px;border-radius:10px;transition:background .15s,color .15s}
 nav.main a:hover{background:var(--hellgrau)}
 nav.main a.active{color:var(--blau-dunkel)}
 nav.main a.cta{background:var(--orange);color:#fff;margin-left:8px}
@@ -66,7 +67,7 @@ nav.main a.cta:hover{background:#d9572a}
 .hero h1{max-width:760px}
 .hero p.lead{font-size:1.2rem;max-width:640px;color:#e8eaec}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-weight:700;font-size:1rem;padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:transform .12s,background .15s}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:1rem;padding:14px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:transform .12s,background .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn.orange{background:var(--orange);color:#fff}
 .btn.orange:hover{background:#d9572a}
@@ -108,7 +109,7 @@ section.grau{background:var(--hellgrau)}
 .kl.dunkel{background:var(--petrol);color:#fff}
 .kl.hell{background:var(--hellgrau)}
 .kl h3{font-size:1.05rem;margin-bottom:.5em}
-.kl .gross{font-family:Manrope,sans-serif;font-weight:800;font-size:1.3rem;line-height:1.3;color:#fff;text-decoration:none;display:block}
+.kl .gross{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:1.3rem;line-height:1.3;color:#fff;text-decoration:none;display:block}
 .kl .klein{color:#c9cdd1;font-size:.98rem;line-height:1.5}
 .kl .klein a{color:#fff;overflow-wrap:anywhere}
 .kl>div{min-width:0}
@@ -117,12 +118,12 @@ section.grau{background:var(--hellgrau)}
 .kl.buchung{background:var(--petrol-dunkel);color:#fff;flex-direction:column;gap:12px}
 .frueh{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;width:100%}
 .frueh small{display:block;color:#c9cdd1;font-size:.85rem}
-.frueh strong{font-family:Manrope,sans-serif;font-size:1.25rem}
-.demo-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#fff;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.frueh strong{font-family:"Fira Sans",system-ui,sans-serif;font-size:1.25rem}
+.demo-tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#fff;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
 .kl.buchung .btn{width:100%;justify-content:center}
 
 .storno{display:flex;gap:16px;align-items:flex-start;margin-top:22px;background:#fdf1ec;border:1px solid #f6c7b4;border-left:5px solid var(--orange);border-radius:12px;padding:18px 22px}
-.storno .rufz{font-family:Manrope,sans-serif;font-weight:800;font-size:1.8rem;line-height:1;color:var(--orange)}
+.storno .rufz{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:1.8rem;line-height:1;color:var(--orange)}
 .storno p{margin:0;font-size:1rem}
 
 /* Person */
@@ -132,7 +133,7 @@ section.grau{background:var(--hellgrau)}
 .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--linie)}
 .timeline li{position:relative;padding:0 0 18px 22px;font-size:1rem}
 .timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blau)}
-.timeline b{font-family:Manrope,sans-serif;display:block;font-size:.9rem;color:var(--blau-dunkel)}
+.timeline b{font-family:"Fira Sans",system-ui,sans-serif;display:block;font-size:.9rem;color:var(--blau-dunkel)}
 .liste{list-style:none;margin:0;padding:0}
 .liste li{padding:9px 0 9px 28px;border-bottom:1px solid var(--linie);position:relative;font-size:1rem}
 .liste li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:2px;background:var(--orange)}
@@ -141,7 +142,7 @@ section.grau{background:var(--hellgrau)}
 
 /* Leistungen */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
-.chip{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:10px 16px;font-family:Manrope,sans-serif;font-weight:700;font-size:.98rem}
+.chip{background:#fff;border:1px solid var(--linie);border-radius:10px;padding:10px 16px;font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:.98rem}
 .chip.b{border-color:rgba(35,97,110,.35);color:var(--blau-dunkel)}
 .verrechnung{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
 .verrechnung .box p{margin:0;font-size:1rem;color:var(--anthrazit)}
@@ -149,7 +150,7 @@ section.grau{background:var(--hellgrau)}
 
 /* Kontakt */
 .map-ph{border-radius:var(--r);background:linear-gradient(135deg,#e7eaed,#f6f7f8);border:1px solid var(--linie);min-height:300px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--grau)}
-.map-ph strong{display:block;color:var(--anthrazit);font-family:Manrope,sans-serif;font-size:1.1rem;margin-bottom:6px}
+.map-ph strong{display:block;color:var(--anthrazit);font-family:"Fira Sans",system-ui,sans-serif;font-size:1.1rem;margin-bottom:6px}
 .anfahrt{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 
 /* Rechtliches */
@@ -183,7 +184,7 @@ footer .unten nav a{margin-left:18px}
 .demo-buchung{padding:28px 22px}
 .demo-buchung .tage{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
 .demo-buchung .tag{border:1px solid var(--linie);border-radius:10px;padding:10px 6px;text-align:center;font-size:.9rem}
-.demo-buchung .tag b{display:block;font-family:Manrope,sans-serif}
+.demo-buchung .tag b{display:block;font-family:"Fira Sans",system-ui,sans-serif}
 .demo-buchung .slots{display:flex;flex-wrap:wrap;gap:8px}
 .demo-buchung .slot{border:1px solid var(--blau);color:var(--blau-dunkel);border-radius:8px;padding:8px 14px;font-weight:600;font-size:.95rem}
 .demo-buchung .info{font-size:.9rem;color:var(--grau);margin-top:18px;background:var(--hellgrau);border-radius:10px;padding:12px 14px}
@@ -192,7 +193,7 @@ footer .unten nav a{margin-left:18px}
 /* DocFinder-Bewertung */
 .rating{display:inline-flex;align-items:center;gap:14px;margin-top:26px;background:rgba(255,255,255,.95);color:var(--anthrazit);border-radius:14px;padding:12px 18px;text-decoration:none;box-shadow:0 12px 30px -16px rgba(0,0,0,.6);transition:transform .15s}
 .rating:hover{transform:translateY(-2px)}
-.rating .score{font-family:Manrope,sans-serif;font-weight:800;font-size:2rem;line-height:1}
+.rating .score{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:2rem;line-height:1}
 .rating .stars{color:#f5b301;font-size:1.15rem;letter-spacing:2px;line-height:1}
 .rating small{display:block;font-size:.85rem;color:var(--grau);margin-top:3px}
 .card.hl{grid-column:1/-1}
@@ -206,10 +207,10 @@ footer .unten nav a{margin-left:18px}
 .empf .box2.dark p{color:#dbe7e9}
 .empf h3{font-size:1.3rem}
 .empf p{font-size:1rem;color:var(--grau)}
-.empf .link{margin-top:auto;font-family:Manrope,sans-serif;font-weight:700;text-decoration:none;color:var(--blau-dunkel)}
+.empf .link{margin-top:auto;font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;text-decoration:none;color:var(--blau-dunkel)}
 .empf .box2.dark .link{color:#ffb595}
 .empf .ba-logo{height:110px;width:auto;align-self:flex-start;margin-bottom:18px}
-.empf .ge-mark{font-family:Manrope,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb595;margin-bottom:14px}
+.empf .ge-mark{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb595;margin-bottom:14px}
 @media (max-width:860px){.empf{grid-template-columns:1fr}.empf .gross{grid-template-columns:1fr}.empf .gross img{min-height:220px;max-height:280px}}
 
 
@@ -224,14 +225,14 @@ footer .unten nav a{margin-left:18px}
 /* Fachgebiet & Schwerpunkte unter dem Logo */
 .fach{background:transparent;border-bottom:1px solid var(--linie);color:var(--grau)}
 .fach .wrap{display:flex;flex-direction:column;gap:4px;padding-top:12px;padding-bottom:12px;font-size:.95rem;line-height:1.4}
-.fach strong{font-family:Manrope,sans-serif;font-weight:700;color:var(--grau)}
+.fach strong{font-family:"Fira Sans",system-ui,sans-serif;font-weight:600;color:var(--grau)}
 .fach ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
 .fach li{position:relative;padding-left:14px}
 .fach li::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:var(--grau);opacity:.7}
 .fach .schwer{display:block}
 .fach .lbl{font-weight:400}
 .fach .lbl{margin-right:.6em}
-.fach .sep{display:inline-block;margin:0 .6em;font-weight:700}
+.fach .sep{display:inline-block;margin:0 .6em;font-weight:600}
 @media (max-width:860px){.fach .wrap{font-size:.9rem}}
 
 /* Mobile */
