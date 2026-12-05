@@ -228,9 +228,9 @@ footer .unten nav a{margin-left:18px}
 .fach ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
 .fach li{position:relative;padding-left:14px}
 .fach li::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:var(--grau);opacity:.7}
-.fach .schwer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-.fach .lbl{font-family:Manrope,sans-serif;font-weight:700;color:var(--grau)}
-@media (max-width:860px){.fach li::before{top:.68em;transform:none}.fach .wrap{font-size:.9rem}.fach .schwer{flex-direction:column;gap:2px}}
+.fach .schwer{display:block}
+.fach .lbl{font-weight:400}
+@media (max-width:860px){.fach .wrap{font-size:.9rem}}
 
 /* Mobile */
 @media (max-width:980px){
@@ -280,12 +280,7 @@ footer .unten nav a{margin-left:18px}
   <div class="fach" aria-label="Fachgebiet und medizinische Schwerpunkte">
     <div class="wrap">
       <strong>Facharzt für Unfallchirurgie und Sporttraumatologie (Wahlarztpraxis)</strong>
-      <div class="schwer"><span class="lbl">Medizinische Schwerpunkte:</span>
-      <ul>
-        <li>Orthopädische Erkrankungen</li>
-        <li>Sporttraumatologie</li>
-        <li>Erkrankungen und Verletzungen des Bewegungsapparates</li>
-      </ul></div>
+      <div class="schwer"><span class="lbl">Medizinische Schwerpunkte:</span> <span>Orthopädische Erkrankungen, Sporttraumatologie, Erkrankungen und Verletzungen des Bewegungsapparates</span></div>
     </div>
   </div>
   <section class="hero" style="background-image:url('img/runner.jpg')">
